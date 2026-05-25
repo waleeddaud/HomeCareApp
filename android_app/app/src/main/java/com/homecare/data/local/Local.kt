@@ -15,6 +15,8 @@ data class HomeCacheEntity(
     val address: String,
     val description: String,
     val pricePerMonth: Double,
+    val contactName: String,
+    val contactPhone: String,
     val approved: Boolean
 )
 
