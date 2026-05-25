@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Android/Gradle
+.gradle/
+local.properties
+**/build/
+
+# IDE
+.idea/
+*.iml
