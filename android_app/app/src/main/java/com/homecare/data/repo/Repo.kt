@@ -22,11 +22,13 @@ class Repo(private val db: AppDb) {
             db.homeDao().saveAll(remote.map { HomeCacheEntity(it.id, it.owner_id, it.name, it.city, it.address, it.description, it.price_per_month, it.is_approved) })
             remote
         } catch (_: Exception) {
-            db.homeDao().all().map { HomeResponse(it.id, it.ownerId, it.name, it.city, it.address, it.description, it.pricePerMonth, it.approved) }
+            db.homeDao().all().map { HomeResponse(it.id, it.ownerId, it.name, it.city, it.address, it.description, it.pricePerMonth, "", "", it.approved) }
         }
     }
     suspend fun session() = db.sessionDao().get()
     suspend fun createHome(req: HomeCreate) { api.createHome("Bearer ${session()?.token ?: ""}", req) }
+    suspend fun createBooking(homeId:Int, notes:String){ api.createBooking("Bearer ${session()?.token ?: ""}", BookingRequest(homeId, notes)) }
+    suspend fun bookings() = api.bookings("Bearer ${session()?.token ?: ""}")
     suspend fun pending() = api.pending("Bearer ${session()?.token ?: ""}")
     suspend fun approve(id: Int) { api.approve("Bearer ${session()?.token ?: ""}", id, ApproveRequest(true)) }
     suspend fun createEnquiry(homeId: Int, message: String) { api.createEnquiry("Bearer ${session()?.token ?: ""}", EnquiryRequest(homeId, message)) }

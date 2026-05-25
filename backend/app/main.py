@@ -94,3 +94,21 @@ def list_enquiries(user=Depends(get_current_user), db: Session = Depends(get_db)
     if user.role == "provider":
         return db.query(models.Enquiry).join(models.CareHome, models.CareHome.id == models.Enquiry.home_id).filter(models.CareHome.owner_id == user.id).all()
     return db.query(models.Enquiry).filter(models.Enquiry.user_id == user.id).all()
+
+
+@app.post("/bookings", response_model=schemas.BookingResponse)
+def create_booking(req: schemas.BookingCreate, user=Depends(get_current_user), db: Session = Depends(get_db)):
+    home = db.query(models.CareHome).filter(models.CareHome.id == req.home_id, models.CareHome.is_approved == True).first()
+    if not home:
+        raise HTTPException(status_code=404, detail="Home not found")
+    booking = models.Booking(user_id=user.id, home_id=req.home_id, notes=req.notes, status="requested")
+    db.add(booking)
+    db.commit()
+    db.refresh(booking)
+    return booking
+
+@app.get("/bookings", response_model=list[schemas.BookingResponse])
+def list_bookings(user=Depends(get_current_user), db: Session = Depends(get_db)):
+    if user.role == "provider":
+        return db.query(models.Booking).join(models.CareHome, models.CareHome.id == models.Booking.home_id).filter(models.CareHome.owner_id == user.id).all()
+    return db.query(models.Booking).filter(models.Booking.user_id == user.id).all()

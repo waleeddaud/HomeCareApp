@@ -22,6 +22,8 @@ class HomeCreate(BaseModel):
     address: str
     description: str
     price_per_month: float
+    contact_name: str
+    contact_phone: str
 
 class HomeResponse(BaseModel):
     id: int
@@ -31,6 +33,8 @@ class HomeResponse(BaseModel):
     address: str
     description: str
     price_per_month: float
+    contact_name: str
+    contact_phone: str
     is_approved: bool
 
     class Config:
@@ -54,6 +58,21 @@ class EnquiryResponse(BaseModel):
     user_id: int
     home_id: int
     message: str
+
+    class Config:
+        from_attributes = True
+
+
+class BookingCreate(BaseModel):
+    home_id: int
+    notes: str = ""
+
+class BookingResponse(BaseModel):
+    id: int
+    user_id: int
+    home_id: int
+    notes: str
+    status: str
 
     class Config:
         from_attributes = True
