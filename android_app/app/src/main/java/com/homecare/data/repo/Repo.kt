@@ -19,10 +19,10 @@ class Repo(private val db: AppDb) {
         return try {
             val remote = api.homes(city)
             db.homeDao().clear()
-            db.homeDao().saveAll(remote.map { HomeCacheEntity(it.id, it.owner_id, it.name, it.city, it.address, it.description, it.price_per_month, it.contact_name, it.contact_phone, it.is_approved) })
+            db.homeDao().saveAll(remote.map { HomeCacheEntity(it.id, it.owner_id, it.name, it.city, it.address, it.description, it.price_per_month, it.is_approved) })
             remote
         } catch (_: Exception) {
-            db.homeDao().all().map { HomeResponse(it.id, it.ownerId, it.name, it.city, it.address, it.description, it.pricePerMonth, it.contactName, it.contactPhone, it.approved) }
+            db.homeDao().all().map { HomeResponse(it.id, it.ownerId, it.name, it.city, it.address, it.description, it.pricePerMonth, "", "", it.approved) }
         }
     }
     suspend fun session() = db.sessionDao().get()
