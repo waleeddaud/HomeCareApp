@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:name=".App" android:label="HomeCare" android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+    <application android:name=".App" android:label="HomeCare" android:theme="@style/Theme.HomeCare">
         <activity android:name="com.homecare.MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

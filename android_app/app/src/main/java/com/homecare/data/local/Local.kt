@@ -17,6 +17,11 @@ data class HomeCacheEntity(
     val pricePerMonth: Double,
     val contactName: String,
     val contactPhone: String,
+    val availabilityStatus: String,
+    val roomsAvailable: Int,
+    val totalRooms: Int,
+    val careType: String,
+    val rating: Double,
     val approved: Boolean
 )
 
@@ -34,7 +39,7 @@ interface HomeCacheDao {
     @Query("DELETE FROM homes") suspend fun clear()
 }
 
-@Database(entities = [SessionEntity::class, HomeCacheEntity::class], version = 1)
+@Database(entities = [SessionEntity::class, HomeCacheEntity::class], version = 2)
 abstract class AppDb : RoomDatabase() {
     abstract fun sessionDao(): SessionDao
     abstract fun homeDao(): HomeCacheDao
@@ -42,7 +47,10 @@ abstract class AppDb : RoomDatabase() {
     companion object {
         @Volatile private var INSTANCE: AppDb? = null
         fun get(context: Context): AppDb = INSTANCE ?: synchronized(this) {
-            INSTANCE ?: Room.databaseBuilder(context, AppDb::class.java, "homecare.db").build().also { INSTANCE = it }
+            INSTANCE ?: Room.databaseBuilder(context, AppDb::class.java, "homecare.db")
+                .fallbackToDestructiveMigration()
+                .build()
+                .also { INSTANCE = it }
         }
     }
 }

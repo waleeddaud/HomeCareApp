@@ -8,7 +8,7 @@ class User(Base):
     name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True, nullable=False)
     password_hash = Column(String, nullable=False)
-    role = Column(String, default="seeker")
+    role = Column(String, default="old_person")
     homes = relationship("CareHome", back_populates="owner")
 
 class CareHome(Base):
@@ -22,7 +22,13 @@ class CareHome(Base):
     price_per_month = Column(Float, nullable=False)
     contact_name = Column(String, nullable=False, default="")
     contact_phone = Column(String, nullable=False, default="")
+    availability_status = Column(String, nullable=False, default="Available")
+    rooms_available = Column(Integer, nullable=False, default=0)
+    total_rooms = Column(Integer, nullable=False, default=0)
+    care_type = Column(String, nullable=False, default="Residential Care")
+    rating = Column(Float, nullable=False, default=4.5)
     is_approved = Column(Boolean, default=False)
+    is_rejected = Column(Boolean, default=False)
     owner = relationship("User", back_populates="homes")
 
 

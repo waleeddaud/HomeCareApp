@@ -43,11 +43,18 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ## Run Android App
 1. Open `android_app` in Android Studio.
 2. Sync Gradle.
-3. Run app on emulator/device (API 24+).
-4. For emulator backend access, base URL is `http://10.0.2.2:8000/`.
+3. Or run `.\gradlew.bat :app:assembleDebug` from `android_app/` when a JDK is installed and `JAVA_HOME` is set.
+4. Run app on emulator/device (API 24+).
+5. For emulator backend access, base URL is `http://10.0.2.2:8000/`.
+
+## Seeded Admin
+The backend seeds only the admin account on startup:
+- Admin: `admin@homecare.test` / `password`
+
+Old-person users and providers register from the Android app. Provider home listings remain pending until the admin approves them; approved listings then appear on the public search page.
 
 ## Roles and Flows
-- **Seeker/Public user**: signup/login, search approved homes, send enquiry, booking request.
+- **Old person/Public user**: signup/login, search approved homes, send enquiry, booking request.
 - **Provider**: signup/login as provider, list home with contact details.
 - **Admin**: approve provider home listings.
 
